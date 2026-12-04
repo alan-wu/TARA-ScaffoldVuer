@@ -3,6 +3,8 @@ import { THREE } from 'zincjs';
 import { watchEffect } from 'vue';
 //import { acupointEntries } from '../acupoints.js';
 import { markRaw } from 'vue';
+import { ElMessage } from 'element-plus';
+import 'element-plus/es/components/message/style/css';
 //import { impliedData } from '../data/implied.js';
 import { onMRIData } from '../data/onMRI.js';
 import EventBus from '@abi-software/map-utilities/src/components/EventBus.js';
@@ -144,6 +146,14 @@ export default {
     acupointsEndpoint: {
       type: String,
       default: '',
+    },
+    /**
+     * URL of a JSON file containing annotations to load once
+     * the scaffold is ready.
+     */
+    annotationUrl: {
+      type: String,
+      default: undefined,
     },
     consoleOn: {
       type: Boolean,
@@ -370,6 +380,7 @@ export default {
     },
     readAnnotations: function (data) {
       let annotations = undefined;
+      let acupoints = undefined;
       if (Array.isArray(data)) {
         annotations = data;
       } else {
@@ -394,6 +405,27 @@ export default {
       }
       */
       this.importing = false;
+    },
+    readAnnotationsFromURL: function (url) {
+      return fetch(url)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Cannot download annotations: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          this.readAnnotations(data);
+        })
+        .catch((error) => {
+          console.error(error);
+          ElMessage({
+            message: 'Cannot load annotations from URL',
+            showClose: true,
+            duration: 6000,
+            type: 'error',
+          });
+        });
     },
 
     onReaderLoad: function (event) {

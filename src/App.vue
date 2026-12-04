@@ -9,6 +9,7 @@ import TaraScaffoldVuer from './components/TaraScaffoldVuer.vue';
       ref="viewer"
       :url="url"
       :acupoints-endpoint="acupoints"
+      :annotation-url="annotationURL"
       :mask-url="maskURL"
       :texture-url="textureURL"
       :console-on="false"
@@ -47,6 +48,7 @@ export default {
       //url: "https://mapcore-bucket1.s3.us-west-2.amazonaws.com/tara/10-Nov-25/cut_metadata.json",
       routerIsReady: false,
       url: undefined,
+      annotationURL: undefined,
       textureURL: undefined,
       maskURL: undefined,
       acupoints: import.meta.env.VITE_ACUPOINTS_API,
@@ -82,6 +84,9 @@ export default {
           this.maskURL = query.maskURL;
         } else {
           this.maskURL = import.meta.env.VITE_MASK_LOCATION;
+        }
+        if (query.annotation) {
+          this.annotationURL = query.annotation;
         }
         if (Object.keys(query).includes('tbc')) {
           this.confirmRequired = true;

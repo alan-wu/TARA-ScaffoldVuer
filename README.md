@@ -134,6 +134,7 @@ export default {
 #### Props & Events
 
 - `url` (String): The URL or path to the model metadata (JSON)
+- `annotationUrl` (String): Optional URL of an annotations JSON file (same format as the Export menu output) to load once the model is ready. In the viewer app this is set with the `annotation` query parameter, e.g. `?annotation=https://example.org/annotations.json`
 - `@scaffold-selected`: Event emitted when a part is selected; the callback receives the annotation/object
 
 ## Development & Build

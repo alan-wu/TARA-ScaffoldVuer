@@ -408,6 +408,9 @@ export default {
       this.$refs.scaffold.backgroundChangeCallback('black');
       sessionStorage.setItem('anonymous-annotation', JSON.stringify([]));
       this.readAcupoints();
+      if (this.annotationUrl) {
+        this.readAnnotationsFromURL(this.annotationUrl);
+      }
       await this.readTexture();
       if (this.displayAxis) {
         this.$refs.scaffold.createAxisDisplay(false);
